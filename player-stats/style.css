@@ -1,0 +1,535 @@
+/* === THE SYSTEM — Solo Leveling HUD === */
+/* Design spec: PLAYER_STATS_DESIGN.md v1.0 */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+/* === TOKENS === */
+:root {
+  /* Backgrounds */
+  --bg-void: #050a12;
+  --bg-panel: #060f1e;
+  --bg-panel-deep: #030b17;
+  --bg-track: #0a1a2e;
+
+  /* Blues */
+  --blue-void: #001040;
+  --blue-deep: #002080;
+  --blue-mid: #0050cc;
+  --blue-bright: #0078ff;
+  --blue-glow: #00aaff;
+  --blue-ice: #4dd9ff;
+  --blue-white: #c8e6ff;
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #c8e6ff;
+  --text-muted: #4d7aaa;
+  --text-accent: #4db8ff;
+  --text-system: #0078ff;
+
+  /* Semantic */
+  --color-success: #34d399;
+  --color-danger: #ff4444;
+}
+
+/* === RESET & BASE === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Orbitron', monospace, sans-serif;
+  background: var(--bg-void);
+  color: var(--text-secondary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Grid overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,120,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,120,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* === SCANLINE === */
+.scanline {
+  position: fixed;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,150,255,0.12), transparent);
+  animation: scan 8s linear infinite;
+  pointer-events: none;
+  z-index: 100;
+}
+@keyframes scan {
+  from { top: 0; }
+  to   { top: 100%; }
+}
+
+/* === PARTICLES === */
+.particle {
+  position: fixed;
+  width: var(--size, 3px);
+  height: var(--size, 3px);
+  background: rgba(0, 150, 255, var(--opacity, 0.5));
+  border-radius: 50%;
+  left: var(--x);
+  bottom: -10px;
+  animation: float var(--duration, 12s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes float {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-105vh) translateX(var(--drift, 20px)); opacity: 0; }
+}
+
+/* === CONTAINER === */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* === HEADER === */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.header h1 {
+  font-size: 42px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-shadow: 0 0 20px rgba(0, 120, 255, 0.4), 0 0 40px rgba(0, 120, 255, 0.2);
+  animation: titlePulse 3s ease-in-out infinite alternate;
+  letter-spacing: 6px;
+}
+@keyframes titlePulse {
+  from { text-shadow: 0 0 20px rgba(0, 120, 255, 0.4), 0 0 40px rgba(0, 120, 255, 0.2); }
+  to   { text-shadow: 0 0 30px rgba(0, 120, 255, 0.6), 0 0 60px rgba(0, 120, 255, 0.3); }
+}
+.header .subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--text-accent);
+  letter-spacing: 4px;
+  margin-top: 6px;
+}
+
+/* === PANEL / CARD === */
+.sl-panel {
+  background: rgba(6, 15, 30, 0.85);
+  border: 1px solid rgba(0, 120, 255, 0.25);
+  border-top: 2px solid rgba(0, 120, 255, 0.5);
+  padding: 16px 20px;
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  box-shadow: 0 0 30px rgba(0, 100, 255, 0.08), inset 0 0 20px rgba(0, 80, 200, 0.04);
+}
+.sl-panel .panel-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-accent);
+  margin-bottom: 14px;
+}
+
+/* Corner brackets */
+.corner { position: absolute; width: 14px; height: 14px; border-color: var(--blue-bright); border-style: solid; }
+.corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+.corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+.corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+.corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+/* === MAIN GRID === */
+.main-grid {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* === PROFILE CARD === */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.avatar-frame {
+  width: 140px;
+  height: 140px;
+  background: var(--bg-panel-deep);
+  border: 2px solid rgba(0, 120, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 20px rgba(0, 120, 255, 0.15);
+}
+.avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar-frame .avatar-placeholder {
+  font-size: 48px;
+  color: var(--blue-bright);
+}
+.player-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+.level-badge {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-accent);
+  font-family: 'Share Tech Mono', monospace;
+}
+.rank-badge {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border: 1px solid;
+  display: inline-block;
+}
+
+/* XP Progress bar */
+.xp-bar-container {
+  width: 100%;
+  margin-top: 4px;
+}
+.xp-bar-label {
+  font-size: 10px;
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.xp-bar-track {
+  height: 6px;
+  background: var(--bg-track);
+  border: 1px solid rgba(0, 120, 255, 0.15);
+  overflow: hidden;
+}
+.xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue-mid), var(--blue-glow));
+  transition: width 1.2s cubic-bezier(.2,0,.4,1);
+}
+
+/* Activity summary */
+.profile-stats {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.profile-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.profile-stat-row .bullet {
+  color: var(--blue-bright);
+  font-size: 10px;
+}
+.profile-stat-row .value {
+  color: var(--text-accent);
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* === STATS GRID === */
+.stats-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* === STAT ROW === */
+.stat-row {
+  animation: statEntrance 0.4s ease-out both;
+}
+.stat-row:nth-child(1) { animation-delay: 0.1s; }
+.stat-row:nth-child(2) { animation-delay: 0.2s; }
+.stat-row:nth-child(3) { animation-delay: 0.3s; }
+.stat-row:nth-child(4) { animation-delay: 0.4s; }
+.stat-row:nth-child(5) { animation-delay: 0.5s; }
+.stat-row:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes statEntrance {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  position: relative;
+  cursor: help;
+}
+/* Hover tooltip — positioned ABOVE the label */
+.stat-label[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  z-index: 50;
+  background: rgba(3, 11, 23, 0.95);
+  border: 1px solid rgba(0, 120, 255, 0.4);
+  border-bottom: 2px solid var(--blue-bright);
+  color: var(--text-secondary);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 10px 14px;
+  width: 320px;
+  line-height: 1.5;
+  white-space: normal;
+  box-shadow: 0 -4px 20px rgba(0, 80, 200, 0.2);
+  pointer-events: none;
+  animation: tooltipIn 0.15s ease-out;
+}
+/* Tooltip arrow — pointing down */
+.stat-label[data-tooltip]:hover::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  bottom: calc(100% + 4px);
+  z-index: 51;
+  border: 6px solid transparent;
+  border-top-color: var(--blue-bright);
+  pointer-events: none;
+  animation: tooltipIn 0.15s ease-out;
+}
+@keyframes tooltipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Stat bar */
+.stat-track {
+  height: 8px;
+  background: var(--bg-track);
+  border: 1px solid rgba(0, 120, 255, 0.15);
+  overflow: hidden;
+  position: relative;
+}
+.stat-fill-clip {
+  height: 100%;
+  width: 0;
+  overflow: hidden;
+  position: relative;
+  transition: width 1.2s cubic-bezier(.2,0,.4,1);
+}
+.stat-fill-gradient {
+  height: 100%;
+  /* Width stretches inversely to the clip — so the gradient always spans the full 0-100 range.
+     JS sets --stat-pct on the clip element; gradient width = 100/pct * 100% */
+  width: var(--gradient-width, 100%);
+  background: linear-gradient(90deg, #0050cc, #0070dd 20%, #0090ee 40%, #00aaff 60%, #33ccff 80%, #4dd9ff 100%);
+}
+/* Trailing glow */
+.stat-fill-clip::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -2px;
+  bottom: -2px;
+  width: 12px;
+  background: linear-gradient(90deg, transparent, rgba(77, 217, 255, 0.8));
+  filter: blur(3px);
+  animation: glowPulse 2.5s ease-in-out infinite alternate;
+}
+@keyframes glowPulse {
+  from { filter: blur(3px) brightness(1); }
+  to   { filter: blur(3px) brightness(1.3); }
+}
+
+/* Stat decay indicator */
+.stat-decay {
+  font-size: 10px;
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.stat-decay.warning { color: var(--color-danger); }
+
+/* === BOTTOM GRID === */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 16px;
+}
+
+/* === RECENT GAINS === */
+.gain-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0, 120, 255, 0.08);
+  font-size: 13px;
+}
+.gain-row:last-child { border-bottom: none; }
+.gain-xp {
+  font-weight: 700;
+  color: var(--text-accent);
+  font-family: 'Share Tech Mono', monospace;
+  min-width: 60px;
+}
+.gain-label {
+  color: var(--text-muted);
+}
+.gain-stat {
+  font-size: 10px;
+  color: var(--text-system);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-left: auto;
+}
+
+/* === QUESTS === */
+.quest-section-label {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-system);
+  margin-bottom: 8px;
+  margin-top: 12px;
+}
+.quest-section-label:first-child { margin-top: 0; }
+
+.quest-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 13px;
+}
+.quest-bullet {
+  width: 8px;
+  height: 8px;
+  background: var(--blue-bright);
+  flex-shrink: 0;
+}
+.quest-bullet.completed {
+  background: var(--color-success);
+}
+.quest-label {
+  color: var(--text-accent);
+  flex: 1;
+}
+.quest-label.completed {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+.quest-xp {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--text-accent);
+}
+.quest-progress {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* === DAILY BONUS === */
+.bonus-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(0, 120, 255, 0.08);
+}
+.bonus-row:last-child { border-bottom: none; }
+.bonus-value {
+  font-weight: 700;
+  color: var(--text-accent);
+  font-family: 'Share Tech Mono', monospace;
+}
+.bonus-label {
+  color: var(--text-muted);
+}
+.streak-info {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: 'Share Tech Mono', monospace;
+  margin-top: 8px;
+}
+.streak-info .highlight {
+  color: var(--text-accent);
+}
+
+/* === SYSTEM LABEL (footer) === */
+.system-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-system);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+  .header h1 {
+    font-size: 28px;
+    letter-spacing: 3px;
+  }
+  .avatar-frame {
+    width: 100px;
+    height: 100px;
+  }
+  .stat-value {
+    font-size: 20px;
+  }
+}

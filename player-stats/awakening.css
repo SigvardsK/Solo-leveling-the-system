@@ -1,0 +1,232 @@
+/* === THE SYSTEM — Awakening Sequence === */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+/* === TOKENS (from style.css) === */
+:root {
+  --bg-void: #050a12;
+  --bg-panel: #060f1e;
+  --blue-void: #001040;
+  --blue-deep: #002080;
+  --blue-mid: #0050cc;
+  --blue-bright: #0078ff;
+  --blue-glow: #00aaff;
+  --blue-ice: #4dd9ff;
+  --blue-white: #c8e6ff;
+  --text-primary: #ffffff;
+  --text-secondary: #c8e6ff;
+  --text-muted: #4d7aaa;
+  --text-accent: #4db8ff;
+  --text-system: #0078ff;
+}
+
+/* === RESET === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Orbitron', monospace, sans-serif;
+  background: var(--bg-void);
+  color: var(--text-secondary);
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  cursor: default;
+}
+
+/* === CANVAS === */
+#sphere {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* === SCANLINE === */
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--blue-glow) 50%, transparent 100%);
+  opacity: 0.15;
+  z-index: 5;
+  animation: scanlineSweep 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scanlineSweep {
+  0% { top: -2px; }
+  100% { top: 100%; }
+}
+
+/* === VIGNETTE === */
+.vignette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(5, 10, 18, 0.7) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* === OVERLAY (text layer) === */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* === TITLE === */
+.title-group {
+  text-align: center;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeSlideIn 2s ease-out 0.5s forwards;
+}
+
+.system-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 12px;
+  text-shadow:
+    0 0 20px rgba(0, 120, 255, 0.5),
+    0 0 60px rgba(0, 120, 255, 0.2);
+  animation: titlePulse 4s ease-in-out infinite;
+}
+
+.system-subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  color: var(--text-muted);
+  letter-spacing: 6px;
+  margin-top: 8px;
+}
+
+@keyframes titlePulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(0, 120, 255, 0.5), 0 0 60px rgba(0, 120, 255, 0.2); }
+  50% { text-shadow: 0 0 30px rgba(0, 170, 255, 0.7), 0 0 80px rgba(0, 170, 255, 0.3); }
+}
+
+/* === PLAYER INFO (shown during greeting) === */
+.player-info {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 16px;
+  color: var(--text-accent);
+  text-align: center;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+  min-height: 24px;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.player-info.visible {
+  opacity: 1;
+}
+
+/* === INITIALIZE BUTTON === */
+.init-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: var(--blue-ice);
+  background: transparent;
+  border: 1px solid var(--blue-mid);
+  padding: 16px 48px;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0;
+  animation: fadeSlideIn 1.5s ease-out 2.5s forwards;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.init-btn:hover {
+  border-color: var(--blue-glow);
+  color: var(--text-primary);
+  box-shadow: 0 0 30px rgba(0, 170, 255, 0.3), inset 0 0 20px rgba(0, 170, 255, 0.05);
+}
+
+.init-btn:active {
+  transform: scale(0.97);
+}
+
+.init-btn.hidden {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* Pulsing border glow on button */
+.init-btn::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 1px solid var(--blue-glow);
+  opacity: 0;
+  animation: btnPulse 3s ease-in-out infinite;
+}
+
+@keyframes btnPulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.5; }
+}
+
+/* === SYSTEM ONLINE (post-greeting) === */
+.system-online {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: var(--blue-ice);
+  text-shadow: 0 0 30px rgba(77, 217, 255, 0.5), 0 0 60px rgba(77, 217, 255, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+}
+
+.system-online.visible {
+  opacity: 1;
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === FADE OUT (for HUD transition) === */
+body.fade-out {
+  animation: fadeOut 1.5s ease forwards;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE SYSTEM — Player Stats</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Scanline effect -->
+  <div class="scanline"></div>
+
+  <!-- Particles (injected by JS) -->
+  <div id="particles"></div>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>THE SYSTEM</h1>
+      <div class="subtitle">PLAYER INTERFACE</div>
+    </div>
+
+    <!-- MAIN: Profile + Stats -->
+    <div class="main-grid">
+
+      <!-- PROFILE CARD -->
+      <div class="sl-panel profile-card" id="profile-panel">
+        <span class="corner tl"></span>
+        <span class="corner br"></span>
+        <div class="panel-title">&#x2014; PROFILE &#x2014;</div>
+
+        <div class="avatar-frame">
+          <span class="avatar-placeholder">&#x2666;</span>
+        </div>
+
+        <div class="player-name" id="player-name">PLAYER</div>
+        <div class="level-badge" id="level-badge">Lv. --</div>
+        <div class="rank-badge" id="rank-badge">--</div>
+
+        <!-- XP Progress -->
+        <div class="xp-bar-container">
+          <div class="xp-bar-label">
+            <span id="xp-current">0 XP</span>
+            <span id="xp-next">/ -- XP</span>
+          </div>
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="xp-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Activity Summary -->
+        <div class="profile-stats" id="profile-stats"></div>
+      </div>
+
+      <!-- STATS GRID -->
+      <div class="sl-panel">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+        <div class="panel-title">&#x2014; PLAYER STATS &#x2014;</div>
+        <div class="stats-grid" id="stats-grid"></div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM: Gains + Quests + Bonus -->
+    <div class="bottom-grid">
+
+      <!-- RECENT GAINS -->
+      <div class="sl-panel">
+        <span class="corner tl"></span>
+        <span class="corner br"></span>
+        <div class="panel-title">&#x2014; RECENT GAINS &#x2014;</div>
+        <div id="recent-gains"></div>
+      </div>
+
+      <!-- QUESTS -->
+      <div class="sl-panel">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+        <div class="panel-title">&#x2014; QUESTS &#x2014;</div>
+        <div id="quests-panel"></div>
+      </div>
+
+      <!-- DAILY BONUS -->
+      <div class="sl-panel">
+        <span class="corner tl"></span>
+        <span class="corner br"></span>
+        <div class="panel-title">&#x2014; STREAK BONUS &#x2014;</div>
+        <div id="daily-bonus"></div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="system-footer">
+      THE SYSTEM v1.0 &mdash; LAST SYNC: <span id="last-sync">--</span>
+    </div>
+
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

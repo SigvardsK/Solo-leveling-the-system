@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "last_updated": "2026-04-13T14:30:00+03:00",
+  "player": {
+    "name": "HUNTER",
+    "level": 8,
+    "rank": "D",
+    "rank_label": "Operative",
+    "rank_color": "#0078ff",
+    "total_xp": 4250,
+    "xp_to_next_level": 330,
+    "xp_for_current_level": 715,
+    "xp_progress_pct": 53.8
+  },
+  "stats": {
+    "BUILD": {
+      "value": 72.3,
+      "max": 100,
+      "raw_xp": 3200,
+      "last_activity": "2026-04-13",
+      "decay_days": 0
+    },
+    "INTEL": {
+      "value": 25.0,
+      "max": 100,
+      "raw_xp": 500,
+      "last_activity": "2026-04-10",
+      "decay_days": 3
+    },
+    "HUSTLE": {
+      "value": 15.0,
+      "max": 100,
+      "raw_xp": 225,
+      "last_activity": "2026-04-08",
+      "decay_days": 5
+    },
+    "SIGNAL": {
+      "value": 10.0,
+      "max": 100,
+      "raw_xp": 100,
+      "last_activity": "2026-04-01",
+      "decay_days": 12
+    },
+    "VISION": {
+      "value": 18.0,
+      "max": 100,
+      "raw_xp": 360,
+      "last_activity": "2026-04-11",
+      "decay_days": 2
+    },
+    "STREAK": {
+      "value": 26.7,
+      "max": 100,
+      "raw_xp": 0,
+      "last_activity": "2026-04-13",
+      "decay_days": 0,
+      "current_streak": 8,
+      "longest_streak": 14
+    }
+  },
+  "streak": {
+    "current": 8,
+    "longest": 14,
+    "multiplier": 1.08
+  },
+  "recent_gains": [
+    {"xp": 8, "stat": "BUILD", "label": "feat: add user dashboard (my-app)", "timestamp": "2026-04-13"},
+    {"xp": 5, "stat": "BUILD", "label": "update config values (my-app)", "timestamp": "2026-04-13"},
+    {"xp": 6, "stat": "BUILD", "label": "fix: resolve login redirect (api)", "timestamp": "2026-04-12"},
+    {"xp": 5, "stat": "BUILD", "label": "initial commit (side-project)", "timestamp": "2026-04-11"}
+  ],
+  "quests": {
+    "daily": [
+      {"id": "commit", "label": "Ship code (any repo)", "xp": 10, "stat": "BUILD", "completed": true}
+    ],
+    "weekly": [
+      {"id": "commit_5_days", "label": "Commit on 5 different days", "xp": 50, "stat": "BUILD", "completed": false, "progress": "3/5"}
+    ]
+  },
+  "daily_bonus": {
+    "available": true,
+    "earned_xp": 10,
+    "streak_bonus_xp": 150,
+    "streak_days_until_next": 6,
+    "next_tier_label": "14-day: +150 XP"
+  },
+  "activity_counts": {
+    "total_commits": 247
+  }
+}

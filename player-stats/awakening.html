@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE SYSTEM — Awakening</title>
+  <link rel="stylesheet" href="awakening.css">
+</head>
+<body>
+
+  <!-- Scanline effect -->
+  <div class="scanline"></div>
+
+  <!-- Fullscreen canvas for the sphere -->
+  <canvas id="sphere"></canvas>
+
+  <!-- Audio element (optional: provide your own greeting.mp3 for audio-reactive sphere) -->
+  <audio id="greeting" src="greeting.mp3" preload="auto"></audio>
+
+  <!-- Vignette overlay -->
+  <div class="vignette"></div>
+
+  <!-- Text overlays -->
+  <div class="overlay">
+    <div class="title-group" id="title-group">
+      <h1 class="system-title">THE SYSTEM</h1>
+      <div class="system-subtitle" id="subtitle">PLAYER INTERFACE</div>
+    </div>
+
+    <!-- Player info (populated from player-state.json) -->
+    <div class="player-info" id="player-info"></div>
+
+    <!-- Initialize button -->
+    <button class="init-btn" id="init-btn">INITIALIZE</button>
+
+    <!-- Post-greeting message -->
+    <div class="system-online" id="system-online">SYSTEM ONLINE</div>
+  </div>
+
+  <script src="awakening.js"></script>
+</body>
+</html>

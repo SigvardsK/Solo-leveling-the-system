@@ -1,0 +1,7 @@
+player-stats/player-state.json
+player-stats/.listener.lock
+player-stats/.listener.lock.tmp
+player-stats/player-state.tmp
+player-stats/__pycache__/
+*.pyc
+.DS_Store

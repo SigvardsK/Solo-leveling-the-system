@@ -1,0 +1,10 @@
+{
+  "player_name": "HUNTER",
+  "workspace_path": "~/projects",
+  "level_curve_base": 400,
+  "level_curve_growth": 35,
+  "decay_rate": 0.02,
+  "decay_grace_days": 3,
+  "decay_floor": 0.2,
+  "streak_multiplier_cap": 1.25
+}
